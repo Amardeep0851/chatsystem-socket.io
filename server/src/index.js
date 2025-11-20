@@ -25,9 +25,9 @@ app.get("/app", (req, res) => {
 });
 
 app.post("/message", (req, res) => {
-
-  const {message} = req.body;
-  io.emit("message", message)
+  const {data} = req.body;
+  io.to(data.otherId).emit("message", data)
+  console.log(data);
   res.json({ message: "Hello world" });
 });
 
